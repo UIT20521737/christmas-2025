@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiệp Giáng Sinh 2015</title>
+  <style>
+    :root{
+      --bg1:#061a2b;
+      --bg2:#0b2a3f;
+      --gold:#ffd36b;
+      --red:#ff5a6a;
+      --green:#62ffb2;
+      --text:#eaf6ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, #173a56 0%, transparent 60%),
+        radial-gradient(900px 700px at 90% 20%, #0b3a2c 0%, transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+    }
+
+    canvas#snow{
+      position:fixed; inset:0;
+      width:100%; height:100%;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .wrap{
+      width:min(860px, 92vw);
+      position:relative;
+      z-index:1;
+      padding:24px;
+    }
+
+    .card{
+      border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      backdrop-filter: blur(10px);
+      border-radius:24px;
+      padding:28px 24px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .topline{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      opacity:.95;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      font-weight:600;
+      letter-spacing:.4px;
+    }
+
+    .lights{display:flex; gap:8px; align-items:center;}
+    .bulb{
+      width:12px; height:12px;
+      border-radius:50%;
+      box-shadow: 0 0 14px currentColor;
+      opacity:.9;
+      animation: twinkle 1.2s infinite ease-in-out;
+    }
+    .bulb:nth-child(1){color:var(--red)}
+    .bulb:nth-child(2){color:var(--gold); animation-delay:.15s}
+    .bulb:nth-child(3){color:var(--green); animation-delay:.3s}
+    .bulb:nth-child(4){color:#7aa7ff; animation-delay:.45s}
+    .bulb:nth-child(5){color:#ff7ad9; animation-delay:.6s}
+    @keyframes twinkle{
+      0%,100%{transform:scale(.85); filter:brightness(.95)}
+      50%{transform:scale(1.25); filter:brightness(1.25)}
+    }
+
+    .main{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:20px;
+      margin-top:18px;
+    }
+    @media (max-width: 780px){ .main{grid-template-columns:1fr} }
+
+    h1{
+      margin:0;
+      font-size: clamp(28px, 4.4vw, 52px);
+      line-height:1.05;
+      letter-spacing:.6px;
+      text-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .gold{
+      background: linear-gradient(90deg, #ffe7a6, #ffd36b, #fff1c7);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .msg{
+      margin-top:12px;
+      font-size: clamp(14px, 1.9vw, 18px);
+      opacity:.92;
+      line-height:1.6;
+    }
+    .sig{
+      margin-top:14px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      opacity:.9;
+    }
+    .line{
+      height:1px; flex:1;
+      background:linear-gradient(90deg, rgba(255,255,255,.0), rgba(255,255,255,.25), rgba(255,255,255,.0));
+    }
+
+    .treebox{display:grid; place-items:center; padding:10px 0; position:relative;}
+    .tree{
+      width:min(260px, 70vw);
+      aspect-ratio:1/1.05;
+      position:relative;
+      filter: drop-shadow(0 18px 30px rgba(0,0,0,.35));
+    }
+    .layer{
+      position:absolute; left:50%;
+      transform:translateX(-50%);
+      width:0; height:0;
+      border-left: 120px solid transparent;
+      border-right:120px solid transparent;
+      border-bottom: 120px solid rgba(68, 255, 170, .18);
+      filter: blur(.2px);
+    }
+    .layer.l1{top:18px; border-left-width:110px; border-right-width:110px; border-bottom-width:110px;}
+    .layer.l2{top:70px; border-left-width:130px; border-right-width:130px; border-bottom-width:130px;}
+    .layer.l3{top:130px; border-left-width:150px; border-right-width:150px; border-bottom-width:150px;}
+    .trunk{
+      position:absolute; left:50%; bottom:6px;
+      transform:translateX(-50%);
+      width:54px; height:62px;
+      border-radius:12px;
+      background:rgba(255, 210, 120, .18);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .star{
+      position:absolute; left:50%; top:0;
+      transform:translate(-50%, -18%);
+      width:38px; height:38px;
+      background: radial-gradient(circle at 30% 30%, #fff6c7, #ffd36b 55%, #ffb84d);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      box-shadow: 0 0 26px rgba(255,211,107,.8);
+      animation: starPulse 1.6s infinite ease-in-out;
+    }
+    @keyframes starPulse{
+      0%,100%{transform:translate(-50%, -18%) scale(.95)}
+      50%{transform:translate(-50%, -18%) scale(1.08)}
+    }
+
+    .ornaments{position:absolute; inset:0; pointer-events:none;}
+    .orn{
+      position:absolute;
+      width:14px; height:14px;
+      border-radius:50%;
+      box-shadow: 0 0 18px currentColor;
+      opacity:.92;
+      animation: bob 2.2s infinite ease-in-out;
+    }
+    .orn:nth-child(1){left:46%; top:82px; color:var(--red)}
+    .orn:nth-child(2){left:38%; top:118px; color:var(--gold); animation-delay:.2s}
+    .orn:nth-child(3){left:56%; top:124px; color:var(--green); animation-delay:.35s}
+    .orn:nth-child(4){left:34%; top:168px; color:#7aa7ff; animation-delay:.5s}
+    .orn:nth-child(5){left:60%; top:176px; color:#ff7ad9; animation-delay:.65s}
+    @keyframes bob{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  </style>
+</head>
+
+<body>
+  <canvas id="snow"></canvas>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="topline">
+        <div class="badge">🎄 Gửi đến <span class="gold">Nguyễn Thị Thùy Trang</span> • Giáng Sinh <span class="gold">2025</span></div>
+        <div class="lights" aria-label="Christmas lights">
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        </div>
+      </div>
+
+      <div class="main">
+        <div>
+          <h1><span class="gold">Merry Christmas</span> 🎅<br/>& Happy New Year!</h1>
+
+          <div class="msg" id="msg">
+            Trang ơi, chúc em một mùa Giáng Sinh thật <b>ấm áp</b>, <b>an lành</b> và ngập tràn niềm vui.
+            Mong năm mới đến với em thật nhiều may mắn, sức khỏe và những điều tốt đẹp nhất! ❄️✨
+          </div>
+
+          <div class="sig">
+            <span class="line"></span>
+            <span id="fromText">From: Nguyễn Thành Phát with Love</span>
+          </div>
+        </div>
+
+        <div class="treebox">
+          <div class="tree" role="img" aria-label="Christmas tree">
+            <div class="star"></div>
+            <div class="layer l1"></div>
+            <div class="layer l2"></div>
+            <div class="layer l3"></div>
+            <div class="trunk"></div>
+            <div class="ornaments">
+              <div class="orn"></div>
+              <div class="orn"></div>
+              <div class="orn"></div>
+              <div class="orn"></div>
+              <div class="orn"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  // --- Snow animation (no libs) ---
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+
+  let W, H, dpr;
+  function resize(){
+    dpr = Math.max(1, window.devicePixelRatio || 1);
+    W = Math.floor(window.innerWidth);
+    H = Math.floor(window.innerHeight);
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function rand(min, max){ return Math.random() * (max - min) + min; }
+
+  const flakes = Array.from({length: 150}, () => ({
+    x: rand(0, W),
+    y: rand(0, H),
+    r: rand(0.8, 2.6),
+    vx: rand(-0.4, 0.4),
+    vy: rand(0.6, 1.8),
+    a: rand(0.35, 0.9)
+  }));
+
+  let snowOn = true;
+
+  function step(){
+    ctx.clearRect(0,0,W,H);
+    if(snowOn){
+      for(const f of flakes){
+        ctx.beginPath();
+        ctx.globalAlpha = f.a;
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+
+        f.x += f.vx;
+        f.y += f.vy;
+
+        if(f.y > H + 10){ f.y = -10; f.x = rand(0, W); }
+        if(f.x < -10) f.x = W + 10;
+        if(f.x > W + 10) f.x = -10;
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(step);
+  }
+  step();
+</script>
+</body>
+</html>
